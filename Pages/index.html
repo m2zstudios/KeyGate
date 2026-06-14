@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeyGate Documentation</title>
+  <meta name="description" content="A standalone documentation page for KeyGate: what it has, how it works, and how to use it." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="KeyGate docs home">
+        <span class="brand-mark">KG</span>
+        <span><strong>KeyGate</strong><small>Standalone Docs</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#what-we-have">What we have</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#features">Features</a>
+        <a href="#api">API</a>
+        <a href="#how-to-use-it">How to use it</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">AI gateway · key management · observability</p>
+        <h1>Everything you need to understand and use KeyGate.</h1>
+        <p class="hero-text">KeyGate is a control plane and proxy for AI provider access. It keeps real provider keys on the server, gives teams scoped subkeys, routes requests to supported models, and records usage, cost, latency, quota, and health data.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#how-to-use-it">Start using it</a>
+          <a class="button secondary" href="#api">View API surface</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="KeyGate quick facts">
+        <div class="status-dot"></div>
+        <h2>Current app shape</h2>
+        <ul>
+          <li>React/Vite console frontend</li>
+          <li>Fastify API and OpenAI-compatible proxy</li>
+          <li>Postgres persistence and Redis rate limiting</li>
+          <li>Provider, project, key, quota, log, and health workflows</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section" id="what-we-have">
+      <div class="section-heading">
+        <p class="eyebrow">What we have</p>
+        <h2>KeyGate at a glance</h2>
+        <p>The repository contains a full dashboard and backend for issuing safe client-facing AI keys without exposing the underlying provider secret.</p>
+      </div>
+      <div class="grid cards three">
+        <article class="card"><h3>Projects</h3><p>Create up to three active workspaces, each with isolated master keys, subkeys, analytics, and logs.</p></article>
+        <article class="card"><h3>Master keys</h3><p>Store encrypted provider API keys. The UI only shows masked versions while the backend decrypts at request time.</p></article>
+        <article class="card"><h3>Subkeys</h3><p>Generate scoped <code>sk-kg-</code> tokens for apps, clients, teams, or employees with model, quota, request, status, spend, and expiry controls.</p></article>
+        <article class="card"><h3>Live demo</h3><p>Test a subkey from the dashboard and copy generated JavaScript, Python, or cURL examples.</p></article>
+        <article class="card"><h3>Logs & analytics</h3><p>Track each proxied request with status, source, provider, model, tokens, cost estimate, latency, and errors.</p></article>
+        <article class="card"><h3>Health page</h3><p>Show public or console health for internal server, database, Redis, and 90-day status history.</p></article>
+      </div>
+    </section>
+
+    <section class="section split" id="architecture">
+      <div>
+        <p class="eyebrow">Architecture</p>
+        <h2>How the pieces fit together</h2>
+        <p>Users manage projects and keys in the dashboard. Client applications call KeyGate using a subkey instead of a provider key. The backend validates the token, checks quotas and allowlists, decrypts the matching master key, forwards the request to the provider, and records the outcome.</p>
+      </div>
+      <ol class="flow-list">
+        <li><span>1</span><strong>Dashboard</strong><p>Create a project, add a master key, and mint subkeys.</p></li>
+        <li><span>2</span><strong>Client app</strong><p>Sends OpenAI-style chat completions to KeyGate with a subkey bearer token.</p></li>
+        <li><span>3</span><strong>Backend proxy</strong><p>Validates status, expiration, quotas, request limits, and model allowlists.</p></li>
+        <li><span>4</span><strong>Provider</strong><p>Receives the normalized request through the real master key.</p></li>
+        <li><span>5</span><strong>Observability</strong><p>Stores usage, cost estimates, latency, source, and errors for review.</p></li>
+      </ol>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-heading">
+        <p class="eyebrow">Feature guide</p>
+        <h2>What each console page does</h2>
+      </div>
+      <div class="feature-tabs" role="tablist" aria-label="Feature documentation tabs">
+        <button class="tab active" type="button" data-tab="overview">Overview</button>
+        <button class="tab" type="button" data-tab="masterkeys">Master Keys</button>
+        <button class="tab" type="button" data-tab="subkeys">Subkeys</button>
+        <button class="tab" type="button" data-tab="logs">Logs</button>
+        <button class="tab" type="button" data-tab="demo">Demo</button>
+        <button class="tab" type="button" data-tab="health">Health</button>
+      </div>
+      <div class="tab-panel" id="tabPanel"></div>
+    </section>
+
+    <section class="section" id="api">
+      <div class="section-heading">
+        <p class="eyebrow">API surface</p>
+        <h2>Important endpoints</h2>
+        <p>Most console endpoints use the <code>x-project-id</code> header after a project is selected. The proxy endpoint uses <code>Authorization: Bearer sk-kg-...</code>.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Area</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+          <tbody id="endpointRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section split" id="how-to-use-it">
+      <div>
+        <p class="eyebrow">How to use it</p>
+        <h2>Recommended setup flow</h2>
+        <p>Follow this order when onboarding a new team or app. It keeps provider secrets protected and gives every consumer a scoped key that can be rotated or revoked independently.</p>
+      </div>
+      <div class="steps">
+        <article><span>01</span><h3>Create or select a project</h3><p>Open the console, create a project if none exists, then work inside that project.</p></article>
+        <article><span>02</span><h3>Add a master key</h3><p>Choose a supported provider and save the real API key on the backend.</p></article>
+        <article><span>03</span><h3>Create a subkey</h3><p>Pick provider, master key, allowed models, token quota, request limit, optional spend ceiling, and optional expiry.</p></article>
+        <article><span>04</span><h3>Use the subkey from your client</h3><pre><code>curl https://keygate-backend.onrender.com/v1/chat/completions \
+  -H "Authorization: Bearer sk-kg-YourTokenHere" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"Hello"}]}'</code></pre></article>
+        <article><span>05</span><h3>Monitor and manage</h3><p>Review overview analytics, filter logs, pause or revoke subkeys, refresh health checks, and rotate master keys when needed.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>KeyGate docs page — standalone static HTML, CSS, and JavaScript outside the app runtime.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
