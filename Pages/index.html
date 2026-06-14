@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KeyGate Documentation</title>
-  <meta name="description" content="A standalone documentation page for KeyGate: what it has, how it works, and how to use it." />
+  <title>Lethem Documentation</title>
+  <meta name="description" content="A standalone documentation page for Lethem: what it has, how it works, and how to use it." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -13,9 +13,9 @@
 <body>
   <header class="site-header">
     <nav class="nav-shell" aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="KeyGate docs home">
-        <span class="brand-mark">KG</span>
-        <span><strong>KeyGate</strong><small>Standalone Docs</small></span>
+      <a class="brand" href="#top" aria-label="Lethem docs home">
+        <span class="brand-mark">L</span>
+        <span><strong>Lethem</strong><small>Standalone Docs</small></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
       <div class="nav-links" id="navLinks">
@@ -32,14 +32,14 @@
     <section class="hero section">
       <div class="hero-copy">
         <p class="eyebrow">AI gateway · key management · observability</p>
-        <h1>Everything you need to understand and use KeyGate.</h1>
-        <p class="hero-text">KeyGate is a control plane and proxy for AI provider access. It keeps real provider keys on the server, gives teams scoped subkeys, routes requests to supported models, and records usage, cost, latency, quota, and health data.</p>
+        <h1>Everything you need to understand and use Lethem.</h1>
+        <p class="hero-text">Lethem is a control plane and proxy for AI provider access. It keeps real provider keys on the server, gives teams scoped subkeys, routes requests to supported models, and records usage, cost, latency, quota, and health data.</p>
         <div class="hero-actions">
           <a class="button primary" href="#how-to-use-it">Start using it</a>
           <a class="button secondary" href="#api">View API surface</a>
         </div>
       </div>
-      <aside class="hero-card" aria-label="KeyGate quick facts">
+      <aside class="hero-card" aria-label="Lethem quick facts">
         <div class="status-dot"></div>
         <h2>Current app shape</h2>
         <ul>
@@ -54,7 +54,7 @@
     <section class="section" id="what-we-have">
       <div class="section-heading">
         <p class="eyebrow">What we have</p>
-        <h2>KeyGate at a glance</h2>
+        <h2>Lethem at a glance</h2>
         <p>The repository contains a full dashboard and backend for issuing safe client-facing AI keys without exposing the underlying provider secret.</p>
       </div>
       <div class="grid cards three">
@@ -71,11 +71,11 @@
       <div>
         <p class="eyebrow">Architecture</p>
         <h2>How the pieces fit together</h2>
-        <p>Users manage projects and keys in the dashboard. Client applications call KeyGate using a subkey instead of a provider key. The backend validates the token, checks quotas and allowlists, decrypts the matching master key, forwards the request to the provider, and records the outcome.</p>
+        <p>Users manage projects and keys in the dashboard. Client applications call Lethem using a subkey instead of a provider key. The backend validates the token, checks quotas and allowlists, decrypts the matching master key, forwards the request to the provider, and records the outcome.</p>
       </div>
       <ol class="flow-list">
         <li><span>1</span><strong>Dashboard</strong><p>Create a project, add a master key, and mint subkeys.</p></li>
-        <li><span>2</span><strong>Client app</strong><p>Sends OpenAI-style chat completions to KeyGate with a subkey bearer token.</p></li>
+        <li><span>2</span><strong>Client app</strong><p>Sends OpenAI-style chat completions to Lethem with a subkey bearer token.</p></li>
         <li><span>3</span><strong>Backend proxy</strong><p>Validates status, expiration, quotas, request limits, and model allowlists.</p></li>
         <li><span>4</span><strong>Provider</strong><p>Receives the normalized request through the real master key.</p></li>
         <li><span>5</span><strong>Observability</strong><p>Stores usage, cost estimates, latency, source, and errors for review.</p></li>
@@ -132,7 +132,7 @@
   </main>
 
   <footer class="footer">
-    <p>KeyGate docs page — standalone static HTML, CSS, and JavaScript outside the app runtime.</p>
+    <p>Lethem docs page — standalone static HTML, CSS, and JavaScript outside the app runtime.</p>
     <a href="#top">Back to top ↑</a>
   </footer>
 

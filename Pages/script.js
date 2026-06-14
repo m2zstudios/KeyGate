@@ -17,7 +17,7 @@ const endpoints = [
   ['Providers', 'GET /api/providers and /api/models', 'Discover supported providers and models.'],
   ['Analytics', 'GET /api/analytics', 'Fetch request metrics and recent logs.'],
   ['Quota requests', 'GET/POST/PATCH /api/quota-requests', 'Submit and review quota increase requests.'],
-  ['Proxy', 'POST /v1/chat/completions', 'OpenAI-compatible chat completion gateway using a KeyGate subkey.']
+  ['Proxy', 'POST /v1/chat/completions', 'OpenAI-compatible chat completion gateway using a Lethem subkey.']
 ];
 
 function renderTab(name) {
